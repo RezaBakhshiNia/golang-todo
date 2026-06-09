@@ -1,0 +1,1106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo App | Glassmorphism Design</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          "Poppins",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      /* Glassmorphism Container */
+      .glass-container {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        padding: 40px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      /* Navigation */
+      .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .logo {
+        font-size: 28px;
+        font-weight: bold;
+        color: white;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+
+      .nav-link {
+        color: white;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .nav-link:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+      }
+
+      .logout-btn {
+        background: rgba(255, 82, 82, 0.8);
+        border: none;
+      }
+
+      .logout-btn:hover {
+        background: rgba(255, 82, 82, 1);
+      }
+
+      /* Forms */
+      .form-container {
+        max-width: 400px;
+        margin: 0 auto;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      #todoTitle,
+      #todoDescription,
+      #todoStatus {
+        border: 1px solid oklch(0% 0 0 / 0.1);
+      }
+
+      label {
+        display: block;
+        color: white;
+        margin-bottom: 8px;
+        font-weight: 500;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.9);
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        background: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      button {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Todo List */
+      .todo-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+      }
+
+      .todo-header h2 {
+        color: white;
+      }
+
+      .add-todo-btn {
+        width: auto;
+        padding: 10px 20px;
+        background: rgba(76, 175, 80, 0.8);
+      }
+
+      .todo-filters {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .filter-btn {
+        width: auto;
+        padding: 8px 16px;
+        background: rgba(255, 255, 255, 0.2);
+        font-size: 14px;
+      }
+
+      .filter-btn.active {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+
+      .todo-list {
+        display: grid;
+        gap: 15px;
+      }
+
+      .todo-item {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 20px;
+        border-radius: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: all 0.3s ease;
+        animation: slideIn 0.3s ease;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .todo-item:hover {
+        transform: translateX(5px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .todo-content {
+        flex: 1;
+      }
+
+      .todo-title {
+        font-size: 18px;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 5px;
+      }
+
+      .todo-description {
+        color: #666;
+        font-size: 14px;
+        margin-bottom: 8px;
+      }
+
+      .todo-meta {
+        display: flex;
+        gap: 15px;
+        font-size: 12px;
+        color: #999;
+      }
+
+      .todo-status {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+      }
+
+      .status-todo {
+        background: #ff9800;
+        color: white;
+      }
+
+      .status-doing {
+        background: #2196f3;
+        color: white;
+      }
+
+      .status-done {
+        background: #4caf50;
+        color: white;
+      }
+
+      .todo-actions {
+        display: flex;
+        gap: 10px;
+      }
+
+      .todo-actions button {
+        width: auto;
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+
+      .edit-btn {
+        background: #2196f3;
+      }
+
+      .delete-btn {
+        background: #f44336;
+      }
+
+      /* Modal */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(5px);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .modal-content {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        max-width: 500px;
+        width: 90%;
+        max-height: 80vh;
+        overflow-y: auto;
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .close {
+        font-size: 28px;
+        cursor: pointer;
+        color: #999;
+      }
+
+      /* Alerts */
+      .alert {
+        padding: 12px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        animation: slideIn 0.3s ease;
+      }
+
+      .alert-success {
+        background: rgba(76, 175, 80, 0.9);
+        color: white;
+      }
+
+      .alert-error {
+        background: rgba(244, 67, 54, 0.9);
+        color: white;
+      }
+
+      /* Loading */
+      .loading {
+        text-align: center;
+        color: white;
+        padding: 40px;
+      }
+
+      /* Hide/Show */
+      .hidden {
+        display: none;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .glass-container {
+          padding: 20px;
+        }
+
+        .todo-item {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .todo-actions {
+          margin-top: 15px;
+          width: 100%;
+        }
+
+        .todo-actions button {
+          flex: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="glass-container">
+      <!-- Navigation -->
+      <div class="nav">
+        <div class="logo">✨ TodoApp</div>
+        <div class="nav-links">
+          <a class="nav-link" data-route="todos">My Todos</a>
+          <a class="nav-link" data-route="profile">Profile</a>
+          <a class="nav-link logout-btn hidden" id="logoutBtn">Logout</a>
+          <a class="nav-link" data-route="login" id="loginNavBtn">Login</a>
+          <a class="nav-link" data-route="register" id="registerNavBtn"
+            >Register</a
+          >
+        </div>
+      </div>
+
+      <!-- Content Container -->
+      <div id="content"></div>
+    </div>
+
+    <!-- Todo Modal -->
+    <div id="todoModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modalTitle">Add Todo</h2>
+          <span class="close">&times;</span>
+        </div>
+        <form id="todoForm">
+          <input type="hidden" id="todoId" />
+          <div class="form-group">
+            <label>Title *</label>
+            <input type="text" id="todoTitle" required />
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="todoDescription" rows="3"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="todoStatus">
+              <option value="todo">To Do</option>
+              <option value="doing">In Progress</option>
+              <option value="done">Done</option>
+            </select>
+          </div>
+          <button type="submit">Save Todo</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // API Configuration
+      const API_BASE_URL = "http://localhost:8000";
+      let currentUser = null;
+      let currentFilter = "all";
+      let allTodos = [];
+
+      // Page Routing
+      const routes = {
+        login: renderLogin,
+        register: renderRegister,
+        todos: renderTodos,
+        profile: renderProfile,
+      };
+
+      // Initialize app
+      function init() {
+        checkAuth();
+        setupEventListeners();
+        handleRoute();
+        window.addEventListener("popstate", handleRoute);
+      }
+
+      // Check authentication
+      function checkAuth() {
+        const token = localStorage.getItem("token");
+        const user = localStorage.getItem("user");
+        if (token && user) {
+          currentUser = JSON.parse(user);
+          updateNavForAuth(true);
+          return true;
+        }
+        updateNavForAuth(false);
+        return false;
+      }
+
+      // Update navigation based on auth state
+      function updateNavForAuth(isAuthenticated) {
+        const logoutBtn = document.getElementById("logoutBtn");
+        const loginNavBtn = document.getElementById("loginNavBtn");
+        const registerNavBtn = document.getElementById("registerNavBtn");
+
+        if (isAuthenticated) {
+          logoutBtn.classList.remove("hidden");
+          loginNavBtn.classList.add("hidden");
+          registerNavBtn.classList.add("hidden");
+        } else {
+          logoutBtn.classList.add("hidden");
+          loginNavBtn.classList.remove("hidden");
+          registerNavBtn.classList.remove("hidden");
+        }
+      }
+
+      // Setup event listeners
+      function setupEventListeners() {
+        // Navigation
+        document.querySelectorAll("[data-route]").forEach((link) => {
+          link.addEventListener("click", (e) => {
+            e.preventDefault();
+            const route = link.getAttribute("data-route");
+            navigateTo(route);
+          });
+        });
+
+        // Logout
+        document.getElementById("logoutBtn").addEventListener("click", logout);
+      }
+
+      // Navigate to route
+      function navigateTo(route) {
+        if (route === "todos" && !checkAuth()) {
+          showAlert("Please login to view todos", "error");
+          navigateTo("login");
+          return;
+        }
+        if (route === "login" && checkAuth()) {
+          navigateTo("todos");
+          return;
+        }
+        window.history.pushState({}, "", `#${route}`);
+        handleRoute();
+      }
+
+      // Handle route
+      function handleRoute() {
+        const route = window.location.hash.slice(1) || "login";
+        if (routes[route]) {
+          routes[route]();
+        } else {
+          renderLogin();
+        }
+      }
+
+      // Render login page
+      function renderLogin() {
+        const content = `
+                <div class="form-container">
+                    <h2 style="color: white; text-align: center; margin-bottom: 30px;">Welcome Back!</h2>
+                    <div id="loginAlert"></div>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="loginEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="loginPassword" required>
+                        </div>
+                        <button type="submit">Login</button>
+                    </form>
+                    <p style="color: white; text-align: center; margin-top: 20px;">
+                        Don't have an account? <a href="#" onclick="navigateTo('register'); return false;" style="color: white;">Register</a>
+                    </p>
+                </div>
+            `;
+        document.getElementById("content").innerHTML = content;
+        document
+          .getElementById("loginForm")
+          .addEventListener("submit", handleLogin);
+      }
+
+      // Handle login
+      async function handleLogin(e) {
+        e.preventDefault();
+        const email = document.getElementById("loginEmail").value;
+        const password = document.getElementById("loginPassword").value;
+
+        try {
+          const response = await fetch(`${API_BASE_URL}/auth/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password }),
+          });
+
+          const data = await response.json();
+          if (response.ok) {
+            localStorage.setItem("token", data.token);
+            localStorage.setItem("user", JSON.stringify(data.user));
+            currentUser = data.user;
+            updateNavForAuth(true);
+            showAlert("Login successful!", "success");
+            navigateTo("todos");
+          } else {
+            showAlert(data.error || "Login failed", "error");
+          }
+        } catch (error) {
+          showAlert("Network error. Please try again.", "error");
+        }
+      }
+
+      // Render register page
+      function renderRegister() {
+        const content = `
+                <div class="form-container">
+                    <h2 style="color: white; text-align: center; margin-bottom: 30px;">Create Account</h2>
+                    <div id="registerAlert"></div>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input type="text" id="regUsername" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="regEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="regPassword" required minlength="6">
+                        </div>
+                        <button type="submit">Register</button>
+                    </form>
+                    <p style="color: white; text-align: center; margin-top: 20px;">
+                        Already have an account? <a href="#" onclick="navigateTo('login'); return false;" style="color: white;">Login</a>
+                    </p>
+                </div>
+            `;
+        document.getElementById("content").innerHTML = content;
+        document
+          .getElementById("registerForm")
+          .addEventListener("submit", handleRegister);
+      }
+
+      // Handle register
+      async function handleRegister(e) {
+        e.preventDefault();
+        const username = document.getElementById("regUsername").value;
+        const email = document.getElementById("regEmail").value;
+        const password = document.getElementById("regPassword").value;
+
+        try {
+          const response = await fetch(`${API_BASE_URL}/auth/register`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, email, password }),
+          });
+
+          const data = await response.json();
+          if (response.ok) {
+            showAlert("Registration successful! Please login.", "success");
+            navigateTo("login");
+          } else {
+            showAlert(data.error || "Registration failed", "error");
+          }
+        } catch (error) {
+          showAlert("Network error. Please try again.", "error");
+        }
+      }
+
+      // Render todos page
+      async function renderTodos() {
+        const content = `
+                <div>
+                    <div class="todo-header">
+                        <h2>My Todos</h2>
+                        <button class="add-todo-btn" onclick="openTodoModal()">+ New Todo</button>
+                    </div>
+                    <div class="todo-filters">
+                        <button class="filter-btn ${currentFilter === "all" ? "active" : ""}" onclick="setFilter('all')">All</button>
+                        <button class="filter-btn ${currentFilter === "todo" ? "active" : ""}" onclick="setFilter('todo')">To Do</button>
+                        <button class="filter-btn ${currentFilter === "doing" ? "active" : ""}" onclick="setFilter('doing')">In Progress</button>
+                        <button class="filter-btn ${currentFilter === "done" ? "active" : ""}" onclick="setFilter('done')">Done</button>
+                    </div>
+                    <div id="todoListContainer"></div>
+                </div>
+            `;
+        document.getElementById("content").innerHTML = content;
+        await loadTodos();
+      }
+
+      // Load todos
+      async function loadTodos() {
+        const token = localStorage.getItem("token");
+        if (!token) return;
+
+        try {
+          showLoading();
+          const response = await fetch(`${API_BASE_URL}/todos`, {
+            headers: { Authorization: `Bearer ${token}` },
+          });
+
+          if (response.ok) {
+            allTodos = await response.json();
+            displayTodos();
+          } else if (response.status === 401) {
+            logout();
+          }
+        } catch (error) {
+          showAlert("Failed to load todos", "error");
+        }
+      }
+
+      // Display todos with filter
+      function displayTodos() {
+        const filteredTodos =
+          currentFilter === "all"
+            ? allTodos
+            : allTodos.filter((todo) => todo.status === currentFilter);
+
+        const container = document.getElementById("todoListContainer");
+
+        if (filteredTodos.length === 0) {
+          container.innerHTML =
+            '<div class="loading">No todos found. Create your first todo!</div>';
+          return;
+        }
+
+        container.innerHTML = `
+                <div class="todo-list">
+                    ${filteredTodos
+                      .map(
+                        (todo) => `
+                        <div class="todo-item">
+                            <div class="todo-content">
+                                <div class="todo-title">${escapeHtml(todo.title)}</div>
+                                <div class="todo-description">${escapeHtml(todo.description || "No description")}</div>
+                                <div class="todo-meta">
+                                    <span class="todo-status status-${todo.status}">
+                                        ${getStatusText(todo.status)}
+                                    </span>
+                                    <span>Created: ${new Date(todo.created_at).toLocaleDateString()}</span>
+                                </div>
+                            </div>
+                            <div class="todo-actions">
+                                <button class="edit-btn" onclick="editTodo(${todo.id})">Edit</button>
+                                <button class="delete-btn" onclick="deleteTodo(${todo.id})">Delete</button>
+                            </div>
+                        </div>
+                    `,
+                      )
+                      .join("")}
+                </div>
+            `;
+      }
+
+      // Open modal for new todo
+      function openTodoModal(todo = null) {
+        const modal = document.getElementById("todoModal");
+        const modalTitle = document.getElementById("modalTitle");
+        const form = document.getElementById("todoForm");
+
+        if (todo) {
+          modalTitle.textContent = "Edit Todo";
+          document.getElementById("todoId").value = todo.id;
+          document.getElementById("todoTitle").value = todo.title;
+          document.getElementById("todoDescription").value =
+            todo.description || "";
+          document.getElementById("todoStatus").value = todo.status;
+        } else {
+          modalTitle.textContent = "Add Todo";
+          form.reset();
+          document.getElementById("todoId").value = "";
+        }
+
+        modal.style.display = "flex";
+      }
+
+      // Edit todo
+      function editTodo(id) {
+        const todo = allTodos.find((t) => t.id === id);
+        if (todo) {
+          openTodoModal(todo);
+        }
+      }
+
+      // Save todo
+      document.addEventListener("submit", async function (e) {
+        if (e.target && e.target.id === "todoForm") {
+          e.preventDefault();
+          const token = localStorage.getItem("token");
+          if (!token) return;
+
+          const id = document.getElementById("todoId").value;
+          const todoData = {
+            title: document.getElementById("todoTitle").value,
+            description: document.getElementById("todoDescription").value,
+            status: document.getElementById("todoStatus").value,
+          };
+
+          try {
+            const url = id
+              ? `${API_BASE_URL}/todos/${id}`
+              : `${API_BASE_URL}/todos`;
+            const method = id ? "PUT" : "POST";
+
+            const response = await fetch(url, {
+              method: method,
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+              },
+              body: JSON.stringify(todoData),
+            });
+
+            if (response.ok) {
+              closeModal();
+              await loadTodos();
+              showAlert(
+                `Todo ${id ? "updated" : "created"} successfully!`,
+                "success",
+              );
+            } else {
+              const error = await response.json();
+              showAlert(error.error || "Failed to save todo", "error");
+            }
+          } catch (error) {
+            showAlert("Network error. Please try again.", "error");
+          }
+        }
+      });
+
+      // Delete todo
+      async function deleteTodo(id) {
+        if (!confirm("Are you sure you want to delete this todo?")) return;
+
+        const token = localStorage.getItem("token");
+        if (!token) return;
+
+        try {
+          const response = await fetch(`${API_BASE_URL}/todos/${id}`, {
+            method: "DELETE",
+            headers: { Authorization: `Bearer ${token}` },
+          });
+
+          if (response.ok) {
+            await loadTodos();
+            showAlert("Todo deleted successfully!", "success");
+          } else {
+            showAlert("Failed to delete todo", "error");
+          }
+        } catch (error) {
+          showAlert("Network error. Please try again.", "error");
+        }
+      }
+
+      // Set filter
+      function setFilter(filter) {
+        currentFilter = filter;
+        displayTodos();
+
+        // Update active button styling
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.classList.remove("active");
+          if (btn.textContent.toLowerCase().includes(filter)) {
+            btn.classList.add("active");
+          }
+        });
+      }
+
+      // Close modal
+      function closeModal() {
+        const modal = document.getElementById("todoModal");
+        modal.style.display = "none";
+      }
+
+      // Logout
+      function logout() {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        currentUser = null;
+        updateNavForAuth(false);
+        showAlert("Logged out successfully", "success");
+        navigateTo("login");
+      }
+
+      // Helper functions
+      function getStatusText(status) {
+        const statusMap = {
+          todo: "To Do",
+          doing: "In Progress",
+          done: "Done",
+        };
+        return statusMap[status] || status;
+      }
+
+      function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      function showAlert(message, type) {
+        const alertDiv = document.createElement("div");
+        alertDiv.className = `alert alert-${type}`;
+        alertDiv.textContent = message;
+
+        const container = document.querySelector("#content");
+        if (container) {
+          container.insertBefore(alertDiv, container.firstChild);
+          setTimeout(() => alertDiv.remove(), 3000);
+        }
+      }
+
+      function showLoading() {
+        const container = document.getElementById("todoListContainer");
+        if (container) {
+          container.innerHTML = '<div class="loading">Loading...</div>';
+        }
+      }
+
+      // Modal close events
+      document.querySelector(".close")?.addEventListener("click", closeModal);
+      window.addEventListener("click", (e) => {
+        const modal = document.getElementById("todoModal");
+        if (e.target === modal) closeModal();
+      });
+
+      async function renderProfile() {
+        const token = localStorage.getItem("token");
+        if (!token) {
+          navigateTo("login");
+          return;
+        }
+
+        try {
+          // Fetch profile
+          const profileRes = await fetch(`${API_BASE_URL}/profile`, {
+            headers: { Authorization: `Bearer ${token}` },
+          });
+          const profile = await profileRes.json();
+
+          // Fetch activity heatmap
+          const activityRes = await fetch(
+            `${API_BASE_URL}/profile/activities`,
+            {
+              headers: { Authorization: `Bearer ${token}` },
+            },
+          );
+          const activities = await activityRes.json();
+
+          // Fetch stats
+          const statsRes = await fetch(
+            `${API_BASE_URL}/profile/activities/stats`,
+            {
+              headers: { Authorization: `Bearer ${token}` },
+            },
+          );
+          const stats = await statsRes.json();
+
+          const content = `
+            <div>
+                <h2 style="color: white; margin-bottom: 30px;">My Profile</h2>
+                
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 30px;">
+                    <!-- Profile Form -->
+                    <div class="form-container" style="margin: 0;">
+                        <form id="profileForm">
+                            <div class="form-group">
+                                <label>Username</label>
+                                <input type="text" value="${profile.username}" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" value="${profile.email}" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="profileName" value="${profile.name || ""}">
+                            </div>
+                            <div class="form-group">
+                                <label>Bio</label>
+                                <textarea id="profileBio" rows="3">${profile.bio || ""}</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Age</label>
+                                <input type="number" id="profileAge" value="${profile.age || ""}">
+                            </div>
+                            <div class="form-group">
+                                <label>City</label>
+                                <input type="text" id="profileCity" value="${profile.city || ""}">
+                            </div>
+                            <div class="form-group">
+                                <label>Country</label>
+                                <input type="text" id="profileCountry" value="${profile.country || ""}">
+                            </div>
+                            <div class="form-group">
+                                <label>Work</label>
+                                <input type="text" id="profileWork" value="${profile.work || ""}">
+                            </div>
+                            <div class="form-group">
+                                <label>Avatar URL</label>
+                                <input type="text" id="profileAvatar" value="${profile.avatar || ""}">
+                            </div>
+                            <button type="submit">Update Profile</button>
+                        </form>
+                    </div>
+                    
+                    <!-- Stats and Activity -->
+                    <div>
+                        <!-- Stats Cards -->
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 30px;">
+                            <div class="glass-card" style="padding: 20px; background: rgba(255,255,255,0.1); border-radius: 15px;">
+                                <div style="font-size: 32px; font-weight: bold;">${stats.total_activities || 0}</div>
+                                <div>Total Activities</div>
+                            </div>
+                            <div class="glass-card" style="padding: 20px; background: rgba(255,255,255,0.1); border-radius: 15px;">
+                                <div style="font-size: 32px; font-weight: bold;">${stats.current_streak || 0}</div>
+                                <div>Current Streak</div>
+                            </div>
+                            <div class="glass-card" style="padding: 20px; background: rgba(255,255,255,0.1); border-radius: 15px;">
+                                <div style="font-size: 32px; font-weight: bold;">${stats.longest_streak || 0}</div>
+                                <div>Longest Streak</div>
+                            </div>
+                            <div class="glass-card" style="padding: 20px; background: rgba(255,255,255,0.1); border-radius: 15px;">
+                                <div style="font-size: 32px; font-weight: bold;">${stats.todos_completed || 0}</div>
+                                <div>Todos Completed</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Activity Heatmap -->
+                        <div style="background: rgba(255,255,255,0.1); border-radius: 15px; padding: 20px;">
+                            <h3 style="color: white; margin-bottom: 20px;">Activity Heatmap ${new Date().getFullYear()}</h3>
+                            <div id="heatmap" style="display: grid; grid-template-columns: repeat(53, 1fr); gap: 3px; overflow-x: auto;"></div>
+                            <div style="display: flex; justify-content: flex-end; margin-top: 10px; gap: 5px;">
+                                <span style="color: white; font-size: 12px;">Less</span>
+                                <div style="width: 12px; height: 12px; background: #ebedf0; border-radius: 2px;"></div>
+                                <div style="width: 12px; height: 12px; background: #9be9a8; border-radius: 2px;"></div>
+                                <div style="width: 12px; height: 12px; background: #40c463; border-radius: 2px;"></div>
+                                <div style="width: 12px; height: 12px; background: #30a14e; border-radius: 2px;"></div>
+                                <div style="width: 12px; height: 12px; background: #216e39; border-radius: 2px;"></div>
+                                <span style="color: white; font-size: 12px;">More</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+
+          document.getElementById("content").innerHTML = content;
+
+          // Render heatmap
+          renderHeatmap(activities);
+
+          // Handle profile update
+          document
+            .getElementById("profileForm")
+            .addEventListener("submit", async (e) => {
+              e.preventDefault();
+              await updateProfile();
+            });
+        } catch (error) {
+          showAlert("Failed to load profile", "error");
+        }
+      }
+
+      function renderHeatmap(activities) {
+        const heatmap = document.getElementById("heatmap");
+        if (!heatmap) return;
+
+        // Group by week for GitHub-style heatmap
+        const weeks = [];
+        let currentWeek = [];
+
+        activities.forEach((day, index) => {
+          currentWeek.push(day);
+          if (currentWeek.length === 7 || index === activities.length - 1) {
+            weeks.push([...currentWeek]);
+            currentWeek = [];
+          }
+        });
+
+        heatmap.innerHTML = weeks
+          .map(
+            (week) => `
+        <div style="display: flex; flex-direction: column; gap: 3px;">
+            ${week
+              .map(
+                (day) => `
+                <div class="heatmap-cell" style="width: 12px; height: 12px; background: ${getHeatmapColor(day.level)}; border-radius: 2px;" title="${day.date}: ${day.count} activities"></div>
+            `,
+              )
+              .join("")}
+        </div>
+    `,
+          )
+          .join("");
+      }
+
+      function getHeatmapColor(level) {
+        const colors = {
+          0: "#ebedf0",
+          1: "#9be9a8",
+          2: "#40c463",
+          3: "#30a14e",
+          4: "#216e39",
+        };
+        return colors[level] || colors[0];
+      }
+
+      async function updateProfile() {
+        const token = localStorage.getItem("token");
+        if (!token) return;
+
+        const profileData = {
+          name: document.getElementById("profileName").value,
+          bio: document.getElementById("profileBio").value,
+          age: parseInt(document.getElementById("profileAge").value) || 0,
+          city: document.getElementById("profileCity").value,
+          country: document.getElementById("profileCountry").value,
+          work: document.getElementById("profileWork").value,
+          avatar: document.getElementById("profileAvatar").value,
+        };
+
+        try {
+          const response = await fetch(`${API_BASE_URL}/profile`, {
+            method: "PUT",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify(profileData),
+          });
+
+          if (response.ok) {
+            showAlert("Profile updated successfully!", "success");
+            renderProfile(); // Refresh
+          } else {
+            showAlert("Failed to update profile", "error");
+          }
+        } catch (error) {
+          showAlert("Network error", "error");
+        }
+      }
+
+      // Initialize app
+      init();
+    </script>
+  </body>
+</html>
